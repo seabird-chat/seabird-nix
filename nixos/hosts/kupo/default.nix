@@ -106,7 +106,7 @@
 
     # Off until AOC_CHANNEL in its secret is moved to the channel's new ID.
     seabird-adventofcode-plugin = {
-      enable = false;
+      enable = true;
       secretFile = ../../../secrets/prod/seabird-adventofcode-plugin.age;
     };
 
