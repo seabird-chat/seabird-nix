@@ -458,11 +458,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796106621,
-        "narHash": "sha256-Dz047ecURP4zT2LZGCMgvTGP/mzaPObdAJdQ66DRyaA=",
+        "lastModified": 1796106843,
+        "narHash": "sha256-41fPyQpTjN6GlHY5zIBqA+5c/eEPUQVlNfJvzzsEAuE=",
         "owner": "seabird-chat",
         "repo": "seabird-irc-backend",
-        "rev": "9a3e5b99ee4cc744ba3c57b966eb5e10978a6e81",
+        "rev": "2001a50084173be01e580603e05aaf07f1f8b84e",
         "type": "github"
       },
       "original": {
@@ -481,11 +481,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796106621,
-        "narHash": "sha256-JgrG22VXIoMqLXSjRWr1rOEzrb01BV56OZimI5vAK4U=",
+        "lastModified": 1796106843,
+        "narHash": "sha256-sG8WNpVTufLYwCSNg7F+rmDJm9Tm5yLvMdyxZ+wXH9o=",
         "owner": "seabird-chat",
         "repo": "seabird-irc-backend",
-        "rev": "ebba1b0cd6875d198ed30384a126818aa2ee2394",
+        "rev": "e6f14dac0e69507ae7bee018f78b70a2eda94332",
         "type": "github"
       },
       "original": {
