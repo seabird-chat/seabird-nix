@@ -63,15 +63,15 @@
 
   # Staging's IRC network. Ergo rather than UnrealIRCd, which the real network
   # runs: Unreal is not in nixpkgs and needs Atheme alongside it for services,
-  # while Ergo is one Go binary with NickServ and ChanServ built in. Nothing is
-  # lost by the difference today, because seabird-irc-backend negotiates no
-  # capabilities at all -- it registers with PASS/NICK/USER and optionally
-  # identifies to NickServ. That changes when the IRCv3 work lands, and then
-  # packaging Unreal starts to earn its keep.
+  # while Ergo is one Go binary with NickServ and ChanServ built in. Ergo also
+  # supports the IRCv3 caps seabird-irc-backend negotiates, such as SASL and
+  # draft/multiline. Whether Unreal agrees on all of them is a question for
+  # when the backend's IRCv3 support is tried against prod.
   #
   # Most of what this needs is already the nixpkgs module's default, including
   # account and channel registration, history, and a database created on first
-  # start. Only the identity, the listener and one default are set here.
+  # start. Only the identity, the listeners, one default and multiline are set
+  # here.
   services.ergochat = {
     enable = true;
 
@@ -104,6 +104,13 @@
       # lingering nick, so a test network should behave like a plain ircd until
       # someone asks otherwise.
       accounts.multiclient.always-on = "opt-in";
+
+      # Ergo only offers draft/multiline when max-bytes is set, and the module
+      # leaves it unset. These are the values from Ergo's example config.
+      limits.multiline = {
+        max-bytes = 4096;
+        max-lines = 100;
+      };
     };
   };
 
