@@ -176,11 +176,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795595245,
-        "narHash": "sha256-gIzSv/fYGatso1ZTMvmVkav56fgaysSmLmrpPXCMsFw=",
+        "lastModified": 1796105912,
+        "narHash": "sha256-Sw7T9niM32z3/SUxYC+NMKTZReNaOXdRKbw028tMPTM=",
         "owner": "seabird-chat",
         "repo": "seabird-adventofcode-plugin",
-        "rev": "fec22baca391eec5cbef1ec18582d12f13184eff",
+        "rev": "3cf2fbd6c807af54f964dc33c4990d436e196b1f",
         "type": "github"
       },
       "original": {
