@@ -575,11 +575,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795690381,
-        "narHash": "sha256-z7oS3sOwVQ00BLqIHMqqE2MyR+eFNvTl5avVcj4KmSs=",
+        "lastModified": 1796320601,
+        "narHash": "sha256-yXB8KbZSFSB58l+ajgfP0DSMwNsY/UV4OrogzayBa+8=",
         "owner": "seabird-chat",
         "repo": "seabird-plugin-bundle",
-        "rev": "f1290de7504c80cfad446b1c098e67a4aad8d8c3",
+        "rev": "53d2ac85db0ce6126c41ac486b366d2b85996bdd",
         "type": "github"
       },
       "original": {
