@@ -224,10 +224,6 @@
             ];
           };
 
-          "vultr-bootstrap" = nixpkgs.lib.nixosSystem {
-            modules = [ ./nixos/hosts/vultr-bootstrap ];
-          };
-
           # VM guests on eiko. Both carry the belak user, so its agenix password
           # has to be readable by them before a deploy will activate.
           "kupo" = myLib.mkNixosSystem {
@@ -272,14 +268,6 @@
             groups = [ "hypervisor" ];
             profiles.system = myLib.mkNixosDeploy self.nixosConfigurations."eiko";
           };
-
-          # atla has no nixosConfiguration since 5a9af69, and deploy-rs evaluates
-          # every node for `deploy .`, so its node stays commented out until then.
-          # "atla" = {
-          #   hostname = "atla.infra.seabird.chat";
-          #   groups = [ "vultr" ];
-          #   profiles.system = myLib.mkNixosDeploy self.nixosConfigurations."atla";
-          # };
 
           "kupo" = {
             hostname = "kupo.infra.seabird.chat";
@@ -355,7 +343,6 @@
             # a fresh image over it would roll the guest back to birth.
             // lib.optionalAttrs (system == "x86_64-linux") {
               bootstrap-image = self.nixosConfigurations."bootstrap".config.system.build.diskoImages;
-              vultr-bootstrap-image = self.nixosConfigurations."vultr-bootstrap".config.system.build.image;
             }
             // {
               # Per-environment aggregates, so a host can pin the set it actually
