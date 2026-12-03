@@ -124,6 +124,17 @@ activation. Users keep theirs in `~/.config/age/keys.txt`, which the dev shell's
 and classic recipients in one file, so every recipient needs an age key rather
 than an SSH key.
 
+To add a machine, generate its key, put the public key in the `age` section of
+`secrets/keys.nix`, and rekey. `agenix-recovery` is the dev shell's `agenix`
+with the recovery key added (it needs `op` signed in), so a machine that is not
+a recipient yet can rekey itself in:
+
+```
+mkdir -p ~/.config/age
+age-keygen -pq -o ~/.config/age/keys.txt
+agenix-recovery -r
+```
+
 The files are grouped into a directory per scope:
 
 - `common/` is readable by every host: the login passwords and the nix daemon's

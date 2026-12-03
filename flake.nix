@@ -357,11 +357,11 @@
               ];
             };
 
-          devShells.default = pkgs.mkShell {
-            packages = [
+          devShells.default =
+            let
               # agenix with the age and SSH identities passed when present,
               # since any explicit -i disables its SSH key fallback.
-              (pkgs.writeShellApplication {
+              agenix = pkgs.writeShellApplication {
                 name = "agenix";
                 text = ''
                   ids=()
@@ -372,10 +372,29 @@
                   done
                   exec ${pkgs.agenix}/bin/agenix "''${ids[@]}" "$@"
                 '';
-              })
-              pkgs.deploy-rs
-            ];
-          };
+              };
+
+              # agenix with the 1Password recovery key added, for rekeying from
+              # a machine that is not a recipient yet. Uses the op on PATH.
+              agenix-recovery = pkgs.writeShellApplication {
+                name = "agenix-recovery";
+                text = ''
+                  key=$(mktemp)
+                  trap 'rm -f "$key"' EXIT
+                  op read --account my.1password.com \
+                    "op://Private/seabird-nix agenix recovery key/credential" >"$key"
+                  ${agenix}/bin/agenix --identity "$key" "$@"
+                '';
+              };
+            in
+            pkgs.mkShell {
+              packages = [
+                agenix
+                agenix-recovery
+                pkgs.age
+                pkgs.deploy-rs
+              ];
+            };
 
           # Pinned toolchain for the attic push pipeline (see .woodpecker.yml).
           devShells.ci = pkgs.mkShell {
