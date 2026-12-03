@@ -58,8 +58,15 @@ Systemd-boot keeps the UEFI fallback boot path without writing firmware
 variables. Its menu is limited to two generations for the small EFI partition.
 The root partition and filesystem grow to use the available disk space on boot.
 
-Register the instance's SSH host key and rekey its agenix secrets before the
-first deploy, then run:
+The Vultr image does not generate an age key, so create one, register its
+public key, and rekey the host's agenix secrets before the first deploy:
+
+``` shell
+ssh root@atla.infra.seabird.chat 'umask 077; mkdir -p /var/lib/agenix;
+  nix shell nixpkgs#age -c age-keygen -pq -o /var/lib/agenix/keys.txt'
+```
+
+`age-keygen` prints the public key. Then run:
 
 ``` shell
 deploy --remote-build -s .#atla
@@ -94,16 +101,16 @@ vultr-cli snapshot create-url --url https://example.com/nixos-vultr.img --uefi
 
 Launch an instance from the snapshot with a disk at least as large as the image
 and inbound TCP port 22 allowed. Remove the hosted copy once Vultr finishes
-importing it. Connect as root, register the new SSH host key, and follow
-[Deploying atla](#deploying-atla) to replace the bootstrap configuration.
+importing it. Connect as root and follow [Deploying atla](#deploying-atla) to
+replace the bootstrap configuration.
 Use the image only for new instances; deploy-rs updates existing installations
 without replacing their disks.
 
 ## Bringing up a libvirt guest
 
 A guest cannot be provisioned directly from its own configuration, because that
-configuration needs an agenix secret and agenix decrypts with the guest's SSH
-host key, which does not exist until the guest has booted once. So the first
+configuration needs an agenix secret and agenix decrypts with the guest's age
+key, which does not exist until the guest has booted once. So the first
 boot happens on the `bootstrap` configuration, which has no secrets at all and a
 console password.
 
@@ -141,20 +148,17 @@ exactly one thing decides whether a guest comes back. It still handles the
 shutdown side, where it asks each guest to power off through ACPI so seabird can
 exit cleanly and close its databases.
 
-Add a DHCP reservation for the MAC in the domain, then register the guest's new
-host key before deploying to it:
+Add a DHCP reservation for the MAC in the domain, then register the age key the
+guest generated on first boot before deploying to it:
 
 ```
-ssh root@zidane.elwert.dev 'ssh-keyscan -t ed25519 kupo.infra.seabird.chat'
+ssh root@kupo.infra.seabird.chat 'nix shell nixpkgs#age -c age-keygen -y /var/lib/agenix/keys.txt'
 ```
 
-Run the scan from `zidane` rather than your workstation. `ssh-keyscan` does not
-read `ProxyJump` from your SSH config, and the workstation cannot reach the
-seabird VLAN directly.
-
-Add that key to `secrets.nix`, run `agenix --rekey`, and only then deploy. The
-guests carry the `belak` user, whose password is an agenix secret, so a deploy
-before the rekey fails on a secret the guest cannot read.
+Add that key to the `age` section of `secrets/keys.nix`, run `agenix --rekey`,
+and only then deploy. The guests carry the `belak` user, whose password is an
+agenix secret, so a deploy before the rekey fails on a secret the guest cannot
+read.
 
 ### Redefining a domain
 
@@ -174,8 +178,16 @@ virsh dumpxml kupo | diff -u /etc/seabird/domains/kupo.xml -
 
 ## Secrets
 
-Secrets are agenix files under `secrets/`, decrypted with each host's SSH host
-key, and grouped into a directory per scope:
+Secrets are agenix files under `secrets/`, encrypted to post-quantum age keys
+(`age-keygen -pq`). Each host decrypts with its own key in
+`/var/lib/agenix/keys.txt`, which `nixos/modules/agenix.nix` generates on first
+activation. Users keep theirs in `~/.config/age/keys.txt`, which the dev shell's
+`agenix` passes automatically, and a break-glass recovery key is in 1Password
+(Private / "seabird-nix agenix recovery key"). age refuses to mix post-quantum
+and classic recipients in one file, so every recipient needs an age key rather
+than an SSH key.
+
+The files are grouped into a directory per scope:
 
 - `common/` is readable by every host: the login passwords and the nix daemon's
   netrc.
@@ -197,6 +209,5 @@ it uses and there is no default to fall back to. `package` does default, to the
 prod build, which a staging host overrides with the matching
 `pkgs.seabird-staging` package.
 
-Note that a host keeps its SSH host key across reinstalls if it is provisioned
-with `--copy-host-keys`, so removing a host from a group does nothing until the
-affected files are rekeyed.
+Note that a host keeps its age key across deploys, so removing a host from a
+group does nothing until the affected files are rekeyed.

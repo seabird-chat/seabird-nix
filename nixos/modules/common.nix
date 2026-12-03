@@ -5,8 +5,7 @@
   ...
 }:
 let
-  # The same keys that are agenix recipients in secrets.nix are used for root
-  # ssh access, so a key that can decrypt a secret can also reach the host.
+  # The user SSH keys in secrets/keys.nix are used for root ssh access.
   keys = import ../../secrets/keys.nix;
 in
 {
@@ -58,8 +57,7 @@ in
 
   users.users.root.openssh.authorizedKeys.keys = [
     # CI deploy key for the deploy-rs CD pipeline (see .woodpecker.yml). The
-    # private half is stored as the `deploy_ssh_key` Woodpecker secret. It is not
-    # an agenix recipient, so it lives here rather than in keys.nix.
+    # private half is stored as the `deploy_ssh_key` Woodpecker secret.
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBnSwWlN0EldwQphpJ6lxJz4TrZp7F3XasJ72ARVH8VW ci-deploy@seabird.chat"
   ]
   ++ keys.users;
