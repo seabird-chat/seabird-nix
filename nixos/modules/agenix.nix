@@ -5,12 +5,7 @@ let
   keyFile = "/var/lib/agenix/keys.txt";
 in
 {
-  # The SSH host keys stay until every secret is rekeyed to keyFile.
-  age.identityPaths = [
-    keyFile
-    "/etc/ssh/ssh_host_ed25519_key"
-    "/etc/ssh/ssh_host_rsa_key"
-  ];
+  age.identityPaths = [ keyFile ];
 
   system.activationScripts.agenixHostKey = ''
     if ! [ -s ${keyFile} ]; then
