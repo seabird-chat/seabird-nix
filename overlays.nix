@@ -6,17 +6,20 @@ inputs@{
   ...
 }:
 {
+  additions = final: _prev: {
+    local = final.lib.packagesFromDirectoryRecursive {
+      inherit (final) callPackage;
+      directory = ./pkgs;
+    };
+  };
+
   seabird =
     final: _prev:
     let
       system = final.stdenv.hostPlatform.system;
-      seabirdPackages = final.lib.packagesFromDirectoryRecursive {
-        inherit (final) callPackage;
-        directory = ./pkgs;
-      };
     in
     {
-      seabird = seabirdPackages // {
+      seabird = {
         # Core
         seabird-core = inputs.seabird-core-release.packages.${system}.default;
 
