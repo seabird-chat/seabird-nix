@@ -263,9 +263,13 @@
         # via eiko directly and use it as a jump-host for the VMs. I tend to
         # prefer ssh config-based setups as they work both inside and outside my
         # home network.
+        #
+        # Groups tag nodes for `deploy . --groups <group>...`, which deploys every
+        # node carrying any of the listed tags.
         deploy.nodes = {
           "eiko" = {
             hostname = "eiko.infra.seabird.chat";
+            groups = [ "hypervisor" ];
             profiles.system = myLib.mkNixosDeploy self.nixosConfigurations."eiko";
           };
 
@@ -273,21 +277,36 @@
           # every node for `deploy .`, so its node stays commented out until then.
           # "atla" = {
           #   hostname = "atla.infra.seabird.chat";
+          #   groups = [ "vultr" ];
           #   profiles.system = myLib.mkNixosDeploy self.nixosConfigurations."atla";
           # };
 
           "kupo" = {
             hostname = "kupo.infra.seabird.chat";
+            groups = [
+              "prod"
+              "seabird"
+              "guest"
+            ];
             profiles.system = myLib.mkNixosDeploy self.nixosConfigurations."kupo";
           };
 
           "stiltzkin" = {
             hostname = "stiltzkin.infra.seabird.chat";
+            groups = [
+              "staging"
+              "seabird"
+              "guest"
+            ];
             profiles.system = myLib.mkNixosDeploy self.nixosConfigurations."stiltzkin";
           };
 
           "monty" = {
             hostname = "monty.infra.seabird.chat";
+            groups = [
+              "staging-infra"
+              "guest"
+            ];
             profiles.system = myLib.mkNixosDeploy self.nixosConfigurations."monty";
           };
 

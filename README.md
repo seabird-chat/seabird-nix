@@ -33,7 +33,14 @@ only the seabird machines.
 
 ```
 nix develop -c deploy --remote-build -s .#kupo
+nix develop -c deploy --remote-build -s . --groups staging
 ```
+
+Each node is tagged with groups in `flake.nix`: `prod`, `staging`,
+`staging-infra` for staging's IRC server, `seabird` for both bot hosts, `guest`
+for the libvirt guests, and `hypervisor`. `--groups` deploys every node carrying
+any of the listed tags, so `--groups hypervisor guest` covers every host. The CI
+deploy pipeline takes a group name as its target.
 
 `--remote-build` is there because the workstation is macOS and cannot build
 Linux closures, so the target builds its own. Guests have two virtual CPUs, so
