@@ -66,6 +66,24 @@ in
 
   services.openssh.enable = true;
 
+  # The NixOS defaults plus a post-quantum hybrid key, which sshd-keygen
+  # generates on first switch. Setting this replaces the default list.
+  services.openssh.hostKeys = [
+    {
+      type = "rsa";
+      bits = 4096;
+      path = "/etc/ssh/ssh_host_rsa_key";
+    }
+    {
+      type = "ed25519";
+      path = "/etc/ssh/ssh_host_ed25519_key";
+    }
+    {
+      type = "mldsa44-ed25519";
+      path = "/etc/ssh/ssh_host_mldsa44_ed25519_key";
+    }
+  ];
+
   environment.enableAllTerminfo = true;
 
   # sqlite is here because tokens are rows in core's database and there is no CLI
