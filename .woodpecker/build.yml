@@ -1,4 +1,4 @@
-# Build every seabird package and push it to the attic cache.
+# Build every seabird package and push it to the attic cache incrementally.
 when:
   - event: push
     branch: main
@@ -12,21 +12,26 @@ labels:
   platform: linux/amd64
 
 steps:
-  - name: build-and-push
+  - name: build-prod
     image: nixos/nix:2.35.1
     environment:
       NIX_CONFIG: |
         experimental-features = nix-command flakes
         accept-flake-config = true
-        max-jobs = auto
       ATTIC_ENDPOINT: https://attic.elwert.cloud
       ATTIC_TOKEN:
         from_secret: attic_token
     commands:
-      - |
-        nix develop .#ci --command bash -euo pipefail -c '
-          attic login elwert "$ATTIC_ENDPOINT" "$ATTIC_TOKEN"
-          attic use elwert:seabird
-          nix build .#all
-          attic push elwert:seabird ./result
-        '
+      - nix develop .#ci --command ./scripts/build-group.sh prod
+
+  - name: build-staging
+    image: nixos/nix:2.35.1
+    environment:
+      NIX_CONFIG: |
+        experimental-features = nix-command flakes
+        accept-flake-config = true
+      ATTIC_ENDPOINT: https://attic.elwert.cloud
+      ATTIC_TOKEN:
+        from_secret: attic_token
+    commands:
+      - nix develop .#ci --command ./scripts/build-group.sh staging
