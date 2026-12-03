@@ -11,6 +11,7 @@ attic login elwert "$ATTIC_ENDPOINT" "$ATTIC_TOKEN"
 attic use elwert:seabird
 
 for pkg in $pkgs; do
-  nix build ".#legacyPackages.${system}.${group}.${pkg}"
-  attic push elwert:seabird ./result
+  for out in $(nix build --no-link --print-out-paths ".#legacyPackages.${system}.${group}.${pkg}"); do
+    attic push elwert:seabird "$out"
+  done
 done

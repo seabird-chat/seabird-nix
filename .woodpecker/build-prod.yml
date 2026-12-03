@@ -1,4 +1,4 @@
-# Build every seabird package and push it to the attic cache incrementally.
+# Build every prod seabird package and push it to the attic cache incrementally.
 when:
   - event: push
     branch: main
@@ -6,7 +6,7 @@ when:
   # bump-input.yml), so only claim the runs meant for this one. An unset
   # variable reads as an empty string, which keeps plain manual runs working.
   - event: manual
-    evaluate: 'SEABIRD_CI_TASK == "" or SEABIRD_CI_TASK == "build"'
+    evaluate: 'SEABIRD_CI_TASK in ["", "build", "build-prod"]'
 
 labels:
   platform: linux/amd64
@@ -23,15 +23,3 @@ steps:
         from_secret: attic_token
     commands:
       - nix develop .#ci --command ./scripts/build-group.sh prod
-
-  - name: build-staging
-    image: nixos/nix:2.35.1
-    environment:
-      NIX_CONFIG: |
-        experimental-features = nix-command flakes
-        accept-flake-config = true
-      ATTIC_ENDPOINT: https://attic.elwert.cloud
-      ATTIC_TOKEN:
-        from_secret: attic_token
-    commands:
-      - nix develop .#ci --command ./scripts/build-group.sh staging
