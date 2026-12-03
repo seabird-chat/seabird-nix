@@ -14,12 +14,9 @@ steps:
     commands:
       - |
         nix develop .#deploy --command bash -euo pipefail -c '
-          # TODO: switch to deploy-rs --groups (node tags) once nixpkgs has a
-          # groups-capable build (https://github.com/NixOS/nixpkgs/pull/547959).
+          # The deploy target is a deploy-rs group (node tag in flake.nix).
           case "$CI_PIPELINE_DEPLOY_TARGET" in
-            staging)    node=".#stiltzkin" ;;
-            prod)       node=".#kupo" ;;
-            hypervisor) node=".#eiko" ;;
+            staging | staging-infra | prod | hypervisor) ;;
             *) echo "unknown deploy target: $CI_PIPELINE_DEPLOY_TARGET" >&2; exit 1 ;;
           esac
           eval "$(ssh-agent -s)"
@@ -32,5 +29,5 @@ steps:
           # a single-quoted bash -c string.
           deploy --remote-build --skip-checks \
             --ssh-opts "-o StrictHostKeyChecking=accept-new" \
-            "$node"
+            . --groups "$CI_PIPELINE_DEPLOY_TARGET"
         '
