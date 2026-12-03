@@ -351,7 +351,20 @@
 
           devShells.default = pkgs.mkShell {
             packages = [
-              pkgs.agenix
+              # agenix with the age and SSH identities passed when present,
+              # since any explicit -i disables its SSH key fallback.
+              (pkgs.writeShellApplication {
+                name = "agenix";
+                text = ''
+                  ids=()
+                  for id in "$HOME/.config/age/keys.txt" "$HOME/.ssh/id_ed25519"; do
+                    if [ -f "$id" ]; then
+                      ids+=(--identity "$id")
+                    fi
+                  done
+                  exec ${pkgs.agenix}/bin/agenix "''${ids[@]}" "$@"
+                '';
+              })
               pkgs.deploy-rs
             ];
           };
