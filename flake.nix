@@ -269,10 +269,12 @@
             profiles.system = myLib.mkNixosDeploy self.nixosConfigurations."eiko";
           };
 
-          "atla" = {
-            hostname = "atla.infra.seabird.chat";
-            profiles.system = myLib.mkNixosDeploy self.nixosConfigurations."atla";
-          };
+          # atla has no nixosConfiguration since 5a9af69, and deploy-rs evaluates
+          # every node for `deploy .`, so its node stays commented out until then.
+          # "atla" = {
+          #   hostname = "atla.infra.seabird.chat";
+          #   profiles.system = myLib.mkNixosDeploy self.nixosConfigurations."atla";
+          # };
 
           "kupo" = {
             hostname = "kupo.infra.seabird.chat";
