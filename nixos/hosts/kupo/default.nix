@@ -154,7 +154,7 @@
       secretFile = ../../../secrets/prod/seabird-rcon-plugin.age;
 
       servers.cozy-calzones = {
-        address = "freya.elwert.dev:25575";
+        address = "garnet.elwert.dev:25575";
         passwordSecretFile = ../../../secrets/prod/seabird-rcon-plugin-cozy-calzones.age;
         mapUrl = "https://mc-calzone.elwert.cloud";
         channels = [ "sbc_yrndjamz1xqxe" ]; # Calzone #minecraft
