@@ -137,8 +137,10 @@
       };
     };
 
+    # Disabled until the plugin recovers from a dropped NWWS-IO connection;
+    # today it gets stuck retrying on the dead connection and posts nothing.
     seabird-nwwsio-plugin = {
-      enable = true;
+      enable = false;
       secretFile = ../../../secrets/prod/seabird-nwwsio-plugin.age;
     };
 
