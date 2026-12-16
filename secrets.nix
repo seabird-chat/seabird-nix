@@ -18,10 +18,6 @@ in
   "secrets/common/nix-netrc.age".publicKeys = users ++ systems;
 
   # One per host, so a compromised guest cannot report as another.
-  "secrets/hosts/datadog-key-eiko.age".publicKeys = users ++ [ keys.system-eiko ];
-  "secrets/hosts/datadog-key-kupo.age".publicKeys = users ++ [ keys.system-kupo ];
-  "secrets/hosts/datadog-key-monty.age".publicKeys = users ++ [ keys.system-monty ];
-  "secrets/hosts/datadog-key-stiltzkin.age".publicKeys = users ++ [ keys.system-stiltzkin ];
   "secrets/hosts/telemetry-password-eiko.age".publicKeys = users ++ [ keys.system-eiko ];
   "secrets/hosts/telemetry-password-kupo.age".publicKeys = users ++ [ keys.system-kupo ];
   "secrets/hosts/telemetry-password-monty.age".publicKeys = users ++ [ keys.system-monty ];
@@ -29,7 +25,6 @@ in
 
   "secrets/prod/seabird-adventofcode-plugin.age".publicKeys = users ++ env-prod;
   "secrets/prod/seabird-archipelago-backend-nickdavies.age".publicKeys = users ++ env-prod;
-  "secrets/prod/seabird-datadog-plugin.age".publicKeys = users ++ env-prod;
   "secrets/prod/seabird-discord-backend.age".publicKeys = users ++ env-prod;
   "secrets/prod/seabird-github-plugin.age".publicKeys = users ++ env-prod;
   "secrets/prod/seabird-irc-backend-whyte.age".publicKeys = users ++ env-prod;
@@ -43,7 +38,6 @@ in
 
   "secrets/staging/seabird-discord-backend.age".publicKeys = users ++ env-staging;
   "secrets/staging/seabird-irc-backend-monty.age".publicKeys = users ++ env-staging;
-  "secrets/staging/seabird-datadog-plugin.age".publicKeys = users ++ env-staging;
   "secrets/staging/seabird-plugin-bundle.age".publicKeys = users ++ env-staging;
   "secrets/staging/seabird-url-plugin.age".publicKeys = users ++ env-staging;
 

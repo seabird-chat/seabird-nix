@@ -140,21 +140,6 @@ in
     env = "prod";
   };
 
-  services.datadog-agent = {
-    enable = true;
-    site = "datadoghq.com";
-    apiKeyFile = config.age.secrets.datadog-api-key.path;
-    extraConfig = {
-      env = "prod";
-      dogstatsd_port = 8125;
-    };
-  };
-
-  age.secrets.datadog-api-key = {
-    file = ../../../secrets/hosts/datadog-key-eiko.age;
-    owner = "datadog";
-  };
-
   # libvirt creates each guest's tap as vm-<name> when the domain starts, so
   # match on the prefix rather than naming every guest here.
   systemd.network.networks."11-vm-seabird" = {

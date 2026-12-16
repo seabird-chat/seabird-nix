@@ -74,18 +74,6 @@
     };
 
     # Seabird plugins
-    seabird-datadog-plugin-release = {
-      url = "github:seabird-chat/seabird-datadog-plugin/release";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.flake-parts.follows = "flake-parts";
-    };
-
-    seabird-datadog-plugin-dev = {
-      url = "github:seabird-chat/seabird-datadog-plugin";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.flake-parts.follows = "flake-parts";
-    };
-
     seabird-adventofcode-plugin-release = {
       url = "github:seabird-chat/seabird-adventofcode-plugin/release";
       inputs.nixpkgs.follows = "nixpkgs";

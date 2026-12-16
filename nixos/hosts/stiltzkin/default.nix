@@ -35,21 +35,6 @@
     env = "staging";
   };
 
-  services.datadog-agent = {
-    enable = true;
-    site = "datadoghq.com";
-    apiKeyFile = config.age.secrets.datadog-api-key.path;
-    extraConfig = {
-      env = "staging";
-      dogstatsd_port = 8125;
-    };
-  };
-
-  age.secrets.datadog-api-key = {
-    file = ../../../secrets/hosts/datadog-key-stiltzkin.age;
-    owner = "datadog";
-  };
-
   seabird.caddy.enable = true;
   seabird.caddy.package = pkgs.unstable.caddy;
 
@@ -94,12 +79,6 @@
       enable = true;
       package = pkgs.seabird-staging.seabird-plugin-bundle;
       secretFile = ../../../secrets/staging/seabird-plugin-bundle.age;
-    };
-
-    seabird-datadog-plugin = {
-      enable = true;
-      package = pkgs.seabird-staging.seabird-datadog-plugin;
-      secretFile = ../../../secrets/staging/seabird-datadog-plugin.age;
     };
 
     seabird-url-plugin = {

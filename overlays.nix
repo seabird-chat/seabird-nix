@@ -30,7 +30,6 @@ inputs@{
 
         # Plugins
         seabird-adventofcode-plugin = inputs.seabird-adventofcode-plugin-release.packages.${system}.default;
-        seabird-datadog-plugin = inputs.seabird-datadog-plugin-release.packages.${system}.default;
         seabird-github-plugin = inputs.seabird-github-plugin-release.packages.${system}.default;
         seabird-nwwsio-plugin = inputs.seabird-nwwsio-plugin-release.packages.${system}.default;
         seabird-plugin-bundle = inputs.seabird-plugin-bundle-release.packages.${system}.default;
@@ -52,7 +51,6 @@ inputs@{
 
         # Plugins
         seabird-adventofcode-plugin = inputs.seabird-adventofcode-plugin-dev.packages.${system}.default;
-        seabird-datadog-plugin = inputs.seabird-datadog-plugin-dev.packages.${system}.default;
         seabird-github-plugin = inputs.seabird-github-plugin-dev.packages.${system}.default;
         seabird-nwwsio-plugin = inputs.seabird-nwwsio-plugin-dev.packages.${system}.default;
         seabird-plugin-bundle = inputs.seabird-plugin-bundle-dev.packages.${system}.default;
