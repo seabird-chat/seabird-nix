@@ -140,7 +140,8 @@ The files are grouped into a directory per scope:
 - `common/` is readable by every host: the login passwords and the nix daemon's
   netrc.
 - `hosts/` is one file per machine, readable only by that machine. The Datadog
-  keys live here so a compromised guest cannot report as another.
+  keys and telemetry passwords live here so a compromised guest cannot report as
+  another.
 - `prod/` and `staging/` hold the seabird service credentials for each
   environment. Staging gets its own copies rather than sharing prod's, since
   sharing them would put one bot identity on the network twice.

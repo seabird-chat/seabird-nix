@@ -30,6 +30,11 @@
 
   seabird.atticCache.enable = true;
 
+  seabird.telemetry = {
+    enable = true;
+    env = "staging";
+  };
+
   services.datadog-agent = {
     enable = true;
     site = "datadoghq.com";

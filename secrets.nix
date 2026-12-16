@@ -22,6 +22,10 @@ in
   "secrets/hosts/datadog-key-kupo.age".publicKeys = users ++ [ keys.system-kupo ];
   "secrets/hosts/datadog-key-monty.age".publicKeys = users ++ [ keys.system-monty ];
   "secrets/hosts/datadog-key-stiltzkin.age".publicKeys = users ++ [ keys.system-stiltzkin ];
+  "secrets/hosts/telemetry-password-eiko.age".publicKeys = users ++ [ keys.system-eiko ];
+  "secrets/hosts/telemetry-password-kupo.age".publicKeys = users ++ [ keys.system-kupo ];
+  "secrets/hosts/telemetry-password-monty.age".publicKeys = users ++ [ keys.system-monty ];
+  "secrets/hosts/telemetry-password-stiltzkin.age".publicKeys = users ++ [ keys.system-stiltzkin ];
 
   "secrets/prod/seabird-adventofcode-plugin.age".publicKeys = users ++ env-prod;
   "secrets/prod/seabird-archipelago-backend-nickdavies.age".publicKeys = users ++ env-prod;

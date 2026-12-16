@@ -7,6 +7,7 @@
     ./caddy.nix
     ./haproxy.nix
     ./nixpkgs.nix
+    ./telemetry.nix
 
     ./services
   ];

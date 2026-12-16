@@ -135,6 +135,11 @@ in
     usbutils
   ];
 
+  seabird.telemetry = {
+    enable = true;
+    env = "prod";
+  };
+
   services.datadog-agent = {
     enable = true;
     site = "datadoghq.com";

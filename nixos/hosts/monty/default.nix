@@ -44,6 +44,11 @@
 
   seabird.atticCache.enable = true;
 
+  seabird.telemetry = {
+    enable = true;
+    env = "staging";
+  };
+
   # Staging's dependencies are part of staging as far as monitoring is
   # concerned, so this reports under the same env as stiltzkin.
   services.datadog-agent = {
