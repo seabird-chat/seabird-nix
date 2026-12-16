@@ -113,6 +113,17 @@ shows differences that are expected:
 virsh dumpxml kupo | diff -u /etc/seabird/domains/kupo.xml -
 ```
 
+## Monitoring
+
+Every host sends its metrics and journal to the seabird org on
+[Grafana](https://grafana.elwert.cloud), using the module in
+`nixos/modules/telemetry.nix`. Members of the `grafana:seabird` group in Pocket
+ID can log in. The journal includes chat messages, because several bots log
+them.
+
+The dashboards are in
+[seabird-dashboards](https://forgejo.elwert.cloud/seabird-chat/seabird-dashboards).
+
 ## Secrets
 
 Secrets are agenix files under `secrets/`, encrypted to post-quantum age keys
