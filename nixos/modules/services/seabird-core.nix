@@ -9,6 +9,9 @@ let
   cfg = config.seabird.services.seabird-core;
 
   bindHost = "0.0.0.0:8080";
+
+  # Loopback only, since the endpoint has no authentication.
+  metricsBindHost = "127.0.0.1:21235";
 in
 {
   options = {
@@ -25,6 +28,11 @@ in
         type = lib.types.str;
         default = "file:/var/lib/seabird-core/seabird-core.db";
         description = "SQLite database holding the auth tokens, as a filename or file: URI.";
+      };
+      metrics.enable = lib.mkOption {
+        type = lib.types.bool;
+        default = true;
+        description = "Whether to serve metrics on loopback and have telemetry collect them.";
       };
     };
   };
@@ -44,6 +52,9 @@ in
       environment = {
         SEABIRD_DATABASE_URL = cfg.databaseUrl;
         SEABIRD_BIND_HOST = bindHost;
+      }
+      // lib.optionalAttrs cfg.metrics.enable {
+        SEABIRD_METRICS_BIND_HOST = metricsBindHost;
       };
       serviceConfig = {
         DynamicUser = true;
@@ -51,6 +62,10 @@ in
         ExecStart = "${cfg.package}/bin/seabird-core serve";
         StateDirectory = "seabird-core";
       };
+    };
+
+    seabird.telemetry.scrapeTargets = lib.mkIf cfg.metrics.enable {
+      seabird-core = metricsBindHost;
     };
 
     seabird.caddy.virtualHosts.seabird-core = {

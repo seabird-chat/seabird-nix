@@ -121,6 +121,9 @@ Every host sends its metrics and journal to the seabird org on
 ID can log in. The journal includes chat messages, because several bots log
 them.
 
+`seabird-core` serves its own metrics too, which are collected unless
+`seabird.services.seabird-core.metrics.enable` is off for the host.
+
 The dashboards are in
 [seabird-dashboards](https://forgejo.elwert.cloud/seabird-chat/seabird-dashboards).
 
