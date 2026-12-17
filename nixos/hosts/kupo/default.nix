@@ -47,9 +47,6 @@
       hosts = [
         "api.seabird.chat"
       ];
-
-      # Released versions of core don't have metrics yet.
-      metrics.enable = false;
     };
 
     # Backends
